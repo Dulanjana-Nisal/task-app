@@ -1,7 +1,7 @@
 const AuthenticationErrorHaddler = require('../errors/AuthenticationErrorHaddler');
 const jwt = require('jsonwebtoken');
 
-const authenticationMiddleware = (req,res,next)=>{
+const authenticationMiddleware = (req: any, res: any, next: any)=>{
     const authValue = req.headers.authorization;
 
     //check header token

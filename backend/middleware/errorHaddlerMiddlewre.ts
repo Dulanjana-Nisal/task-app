@@ -1,6 +1,6 @@
 const statusCodes = require('http-status-codes')
 
-const errorHaddlerMiddleware = (err,req,res,next)=>{
+const errorHaddlerMiddleware = (err: any, req: any, res: any, next:any)=>{
     let allErrors = {
         message: err.message || 'Server error please try again later!',
         status: err.status || statusCodes.INTERNAL_SERVER_ERROR,
