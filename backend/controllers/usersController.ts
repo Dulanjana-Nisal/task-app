@@ -1,7 +1,7 @@
 const Users = require('../models/userModels.ts')
 const asyncErrorHaddler = require('../utils/asyncHaddler.ts')
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder')
-const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler')
+const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder.ts')
+const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler.ts')
 const statusCodes = require('http-status-codes')
 
 //user register

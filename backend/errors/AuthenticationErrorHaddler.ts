@@ -1,8 +1,8 @@
-const CustomErrorHaddler = require("./CustomErrorHaddler");
+const CustomErrorHaddler = require("./CustomErrorHaddler.ts");
 const statusCodes = require('http-status-codes')
 
 class AuthenticationErrorHaddler extends CustomErrorHaddler{
-    constructor(message){
+    constructor(message: any){
         super(message)
         this.status = statusCodes.UNAUTHORIZED
         this.code = 'UNAUTHORIZED'

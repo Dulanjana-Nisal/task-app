@@ -1,4 +1,4 @@
-const AuthenticationErrorHaddler = require('../errors/AuthenticationErrorHaddler');
+const AuthenticationErrorHaddler = require('../errors/AuthenticationErrorHaddler.ts');
 const jwt = require('jsonwebtoken');
 
 const authenticationMiddleware = (req: any, res: any, next: any)=>{
