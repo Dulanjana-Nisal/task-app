@@ -1,5 +1,5 @@
 const express = require('express');
-const { userLoginController, userRegisterController } = require('../controllers/usersController');
+const { userLoginController, userRegisterController } = require('../controllers/usersController.ts');
 const router = express.Router();
 
 //create routers

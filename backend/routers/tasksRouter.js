@@ -1,5 +1,5 @@
 const express = require('express');
-const { getAllTasks, createTasks, getSingleTasks, updateTasks, deleteTasks } = require('../controllers/tasksController');
+const { getAllTasks, createTasks, getSingleTasks, updateTasks, deleteTasks } = require('../controllers/tasksController.ts');
 const authenticationMiddleware = require('../middleware/authenticationMiddlewaare');
 const router = express.Router();
 
