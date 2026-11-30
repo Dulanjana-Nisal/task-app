@@ -2,10 +2,10 @@
   "name": "practice",
   "version": "1.0.0",
   "description": "",
-  "main": "src/app.js",
+  "main": "src/app.ts",
   "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon --legacy-watch src/app.js",
+    "start": "tsx src/app.ts",
+    "dev": "tsx watch src/app.ts",
     "test": "echo \"Backend Tests passed\" && exit 0"
   },
   "keywords": [],

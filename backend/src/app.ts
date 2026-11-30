@@ -17,23 +17,23 @@ app.use(cors());
 //routers
 app.use('/api/v1/user', userRouters);
 app.use('/api/v1/tasks', taskRouters);
- 
-app.get('/api/v1/data', (req: any, res: any)=>{
+
+app.get('/api/v1/data', (req: any, res: any) => {
     res.send('Task App')
 })
 
 //errors haddler
-app.use(errorHaddlerMiddleware); 
-app.use(notfoundMiddleware) 
+app.use(errorHaddlerMiddleware);
+app.use(notfoundMiddleware)
 
 //connections
 const PORT = process.env.PORT || 5001;
-const connection = async ()=>{
-    try{ 
+const connection = async () => {
+    try {
         await dbConnection(process.env.mongo_URI)
-        app.listen(PORT, ()=>{console.log(`Server running from port ${PORT}`)});
+        app.listen(PORT, () => { console.log(`Server running from port ${PORT}`) });
     }
-    catch(error){
+    catch (error) {
         console.log(error)
     }
 }
