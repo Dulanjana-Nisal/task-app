@@ -1,17 +1,22 @@
 const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder.ts');
 const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler.ts')
+const AuthenticationErrorHaddler = require('../errors/AuthenticationErrorHaddler.ts')
 const Tasks = require('../models/taskModels.ts');
 const asyncErrorHaddler = require('../utils/asyncHaddler.ts')
 const statusCodes = require('http-status-codes')
+import type { Request, Response } from "express";
 
 //get all tasks
 const getAllTasks = asyncErrorHaddler(async (req: any, res: any) => {
-    //select user
-    const allTasks = await Tasks.find({ createdBy: req.user.id }).sort({createdAt: -1})
-    if (!allTasks) {
-        throw new BadrequestErrorHaddler('Task Error')
+
+    const user = req.user
+    if (!user) {
+        throw new AuthenticationErrorHaddler('User Authentication Error!')
     }
-    res.status(statusCodes.OK).send({ success: true, user: { name: req.user.name, email: req.user.email }, data: allTasks, length: allTasks.length })
+
+    //select user
+    const allTasks = await Tasks.find({ createdBy: user.id }).sort({createdAt: -1})
+    res.status(statusCodes.OK).send({ success: true, user: { name: user.name, email: user.email }, data: allTasks, length: allTasks.length })
 })
 
 //create tasks
@@ -40,7 +45,7 @@ const getSingleTasks = asyncErrorHaddler(async (req: any, res: any) => {
 })
 
 //update tasks
-const updateTasks = asyncErrorHaddler(async (req: any, res: any) => {
+const updateTasks = asyncErrorHaddler(async (req: Request, res: Response) => {
     const paramId = req.params.id
     const {title,description} = req.body;
 
