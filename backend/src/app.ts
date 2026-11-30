@@ -2,8 +2,8 @@ require('dotenv').config();
 const dbConnection = require('../db/server');
 const errorHaddlerMiddleware = require('../middleware/errorHaddlerMiddlewre.ts');
 const notfoundMiddleware = require('../middleware/notfoundMiddleware.ts');
-const userRouters = require('../routers/usersRouter')
-const taskRouters = require('../routers/tasksRouter')
+const userRouters = require('../routers/usersRouter.ts')
+const taskRouters = require('../routers/tasksRouter.ts')
 const cors = require('cors')
 
 //import express
