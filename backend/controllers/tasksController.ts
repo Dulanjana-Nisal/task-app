@@ -1,7 +1,7 @@
 const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder');
 const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler')
 const Tasks = require('../models/taskModels');
-const asyncErrorHaddler = require('../utils/asyncHaddler')
+const asyncErrorHaddler = require('../utils/asyncHaddler.ts')
 const statusCodes = require('http-status-codes')
 
 //get all tasks

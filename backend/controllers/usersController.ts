@@ -1,5 +1,5 @@
 const Users = require('../models/userModels')
-const asyncErrorHaddler = require('../utils/asyncHaddler')
+const asyncErrorHaddler = require('../utils/asyncHaddler.ts')
 const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder')
 const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler')
 const statusCodes = require('http-status-codes')
