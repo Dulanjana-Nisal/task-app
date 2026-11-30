@@ -2,6 +2,12 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+type User = {
+    _id: string;
+    name: string;
+    email: string;
+}
+
 const UsersSchema = mongoose.Schema({
     name: {
         type: String,
@@ -25,19 +31,19 @@ const UsersSchema = mongoose.Schema({
 })
 
 // hashing password
-UsersSchema.pre('save', async function(){
+UsersSchema.pre('save', async function(this: any){
     const salt = await bcrypt.genSalt(10)
     const hashPass = await bcrypt.hash(this.password, salt)
     this.password = hashPass
 })
 
 //create JWT token
-UsersSchema.methods.createJWT = function(user){
+UsersSchema.methods.createJWT = function(user: User){
     return jwt.sign({id: user._id, name: user.name, email: user.email}, process.env.JWT_SECRET, {expiresIn: '10h'})
 }
 
 //password deHshing
-UsersSchema.methods.dehashPassword = async function(userPassword){
+UsersSchema.methods.dehashPassword = async function(userPassword: string){
     return await bcrypt.compare(userPassword, this.password)
 }
 
