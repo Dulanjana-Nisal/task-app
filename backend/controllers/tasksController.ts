@@ -5,7 +5,7 @@ const asyncErrorHaddler = require('../utils/asyncHaddler')
 const statusCodes = require('http-status-codes')
 
 //get all tasks
-const getAllTasks = asyncErrorHaddler(async (req, res) => {
+const getAllTasks = asyncErrorHaddler(async (req: any, res: any) => {
     //select user
     const allTasks = await Tasks.find({ createdBy: req.user.id }).sort({createdAt: -1})
     if (!allTasks) {
@@ -15,7 +15,7 @@ const getAllTasks = asyncErrorHaddler(async (req, res) => {
 })
 
 //create tasks
-const createTasks = asyncErrorHaddler(async (req, res) => {
+const createTasks = asyncErrorHaddler(async (req: any, res: any) => {
     req.body.createdBy = req.user.id;
     if (!req.body.title) {
         throw new BadrequestErrorHaddler('Please Provide a Title for task')
@@ -28,7 +28,7 @@ const createTasks = asyncErrorHaddler(async (req, res) => {
 })
 
 //get single tasks
-const getSingleTasks = asyncErrorHaddler(async (req, res) => {
+const getSingleTasks = asyncErrorHaddler(async (req: any, res: any) => {
     const paramId = req.params.id
 
     // find task
@@ -40,7 +40,7 @@ const getSingleTasks = asyncErrorHaddler(async (req, res) => {
 })
 
 //update tasks
-const updateTasks = asyncErrorHaddler(async (req, res) => {
+const updateTasks = asyncErrorHaddler(async (req: any, res: any) => {
     const paramId = req.params.id
     const {title,description} = req.body;
 
@@ -55,7 +55,7 @@ const updateTasks = asyncErrorHaddler(async (req, res) => {
 })
 
 //delete tasks
-const deleteTasks = asyncErrorHaddler(async(req, res) => {
+const deleteTasks = asyncErrorHaddler(async(req: any, res: any) => {
     const paramId = req.params.id
 
     // find task

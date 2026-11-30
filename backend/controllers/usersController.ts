@@ -5,7 +5,7 @@ const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler')
 const statusCodes = require('http-status-codes')
 
 //user register
-const userRegisterController = asyncErrorHaddler(async (req,res)=>{
+const userRegisterController = asyncErrorHaddler(async (req: any ,res: any)=>{
     const {email,name,password} = req.body;
     if(!name || !email || !password){
         throw new BadrequestErrorHaddler('Please provide name, email and password!')
@@ -15,7 +15,7 @@ const userRegisterController = asyncErrorHaddler(async (req,res)=>{
 })
 
 //login users
-const userLoginController = asyncErrorHaddler(async(req,res)=>{
+const userLoginController = asyncErrorHaddler(async(req: any ,res: any)=>{
     const {email,password} = req.body
     const userLogin = await Users.findOne({email: email})
  
