@@ -18,7 +18,7 @@ app.use(cors());
 app.use('/api/v1/user', userRouters);
 app.use('/api/v1/tasks', taskRouters);
  
-app.get('/api/v1/data', (req,res)=>{
+app.get('/api/v1/data', (req: any, res: any)=>{
     res.send('Task App')
 })
 
