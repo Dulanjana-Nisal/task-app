@@ -7,7 +7,7 @@ const statusCodes = require('http-status-codes')
 import type { Request, Response } from "express";
 
 //get all tasks
-const getAllTasks = asyncErrorHaddler(async (req: any, res: any) => {
+const getAllTasks = asyncErrorHaddler(async (req: Request , res: Response) => {
 
     const user = req.user
     if (!user) {
@@ -20,7 +20,12 @@ const getAllTasks = asyncErrorHaddler(async (req: any, res: any) => {
 })
 
 //create tasks
-const createTasks = asyncErrorHaddler(async (req: any, res: any) => {
+const createTasks = asyncErrorHaddler(async (req: Request, res: Response) => {
+    
+    if(!req.user){
+        return res.status(statusCodes.NOT_FOUND).send({ success: false, message: "Unauthorized user!"})
+    }
+
     req.body.createdBy = req.user.id;
     if (!req.body.title) {
         throw new BadrequestErrorHaddler('Please Provide a Title for task')
@@ -33,7 +38,7 @@ const createTasks = asyncErrorHaddler(async (req: any, res: any) => {
 })
 
 //get single tasks
-const getSingleTasks = asyncErrorHaddler(async (req: any, res: any) => {
+const getSingleTasks = asyncErrorHaddler(async (req: Request, res: Response) => {
     const paramId = req.params.id
 
     // find task
@@ -60,7 +65,7 @@ const updateTasks = asyncErrorHaddler(async (req: Request, res: Response) => {
 })
 
 //delete tasks
-const deleteTasks = asyncErrorHaddler(async(req: any, res: any) => {
+const deleteTasks = asyncErrorHaddler(async(req: Request, res: Response) => {
     const paramId = req.params.id
 
     // find task

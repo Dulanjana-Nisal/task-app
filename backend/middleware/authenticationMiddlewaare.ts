@@ -17,7 +17,7 @@ const authenticationMiddleware = (req: any, res: any, next: any)=>{
     }
 
     //create user
-    req.user = {id:user.id, name: user.name, email:user.email}
+    req.user = user
     next();
 }  
 module.exports = authenticationMiddleware;
