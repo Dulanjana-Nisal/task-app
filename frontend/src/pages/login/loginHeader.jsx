@@ -1,10 +1,10 @@
 function LoginHeader() {
     return (
-        <div class="form-header">
-            <h1>Welcome Back! </h1>
-            <p>Please enter your details for login</p>
-        </div> 
-    )
+        <header className="form-header">
+            <h2 id="login-title">Welcome back</h2>
+            <p>Sign in to pick up where you left off.</p>
+        </header>
+    );
 }
 
 export default LoginHeader;

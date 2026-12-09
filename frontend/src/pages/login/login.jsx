@@ -1,34 +1,57 @@
-import './login.css';
+import '../auth.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginHeader from './loginHeader';
 import LoginBody from './loginBody';
 import LoginFooter from './loginFooter';
-import {userApiLogin} from '../../api/userApi';
+import { userApiLogin } from '../../api/userApi';
 
-function Login(){
-
-    const [visible,setVisible] = useState(true);
-    const [email,setEmail] = useState("");
-    const [password,setPassword] = useState("");
-    const [errMsg,setErrMsg] = useState(null)
+function Login() {
+    const [visible, setVisible] = useState(true);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [errMsg, setErrMsg] = useState(null);
     const navigate = useNavigate();
 
-    //post login information
-    const userLogin = async (e)=>{
+    const userLogin = async (e) => {
         e.preventDefault();
-        userApiLogin(email,password,setErrMsg,navigate)
-    }
+        userApiLogin(email, password, setErrMsg, navigate);
+    };
 
-    return(
-        <div class="container">
-            <div class="login-form">
-                <LoginHeader />
-                <LoginBody userLogin={userLogin} email={email} setEmail={setEmail} visible={visible} setPassword={setPassword} password={password} setVisible={setVisible} errMsg={errMsg} />
-                <LoginFooter />
+    return (
+        <main className="auth-page">
+            <div className="auth-shell">
+                <aside className="auth-intro">
+                    <a className="auth-brand" href="/">
+                        <span className="auth-brand-mark" aria-hidden="true">✓</span>
+                        TaskFlow
+                    </a>
+                    <h1>Make room for your <span>best work.</span></h1>
+                    <p className="auth-intro-copy">
+                        A calmer place for your tasks, projects, and plans. Pick up right where you left off.
+                    </p>
+                    <ul className="auth-benefits">
+                        <li><span className="auth-benefit-check" aria-hidden="true">✓</span> Keep today’s priorities in view</li>
+                        <li><span className="auth-benefit-check" aria-hidden="true">✓</span> See your progress at a glance</li>
+                    </ul>
+                </aside>
+                <section className="auth-card" aria-labelledby="login-title">
+                    <LoginHeader />
+                    <LoginBody
+                        userLogin={userLogin}
+                        email={email}
+                        setEmail={setEmail}
+                        visible={visible}
+                        setPassword={setPassword}
+                        password={password}
+                        setVisible={setVisible}
+                        errMsg={errMsg}
+                    />
+                    <LoginFooter />
+                </section>
             </div>
-        </div>
-    )
+        </main>
+    );
 }
 
 export default Login;

@@ -1,36 +1,65 @@
 import close_eye from '../../assets/svgs/close-eye.svg';
 import open_eye from '../../assets/svgs/open-eye.svg';
-import changeVidible from '../../utils/buttons'
+import changeVidible from '../../utils/buttons';
 
-function RegisterBody({userRegister,name,setName,email,setEmail,visible,password,setPassword,setVisible,errMsg}) {
+function RegisterBody({ userRegister, name, setName, email, setEmail, visible, password, setPassword, setVisible, errMsg }) {
     return (
-        <div class="form-body">
+        <div className="form-body">
             <form onSubmit={userRegister}>
-                <div class="name">
-                    <label for="name">Name</label><br />
-                    <input type="text" placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} />
+                <div className="auth-field">
+                    <label htmlFor="register-name">Your name</label>
+                    <input
+                        id="register-name"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        value={name}
+                        autoComplete="name"
+                        required
+                        onChange={(e) => setName(e.target.value)}
+                    />
                 </div>
-                <div class="email">
-                    <label for="name">Email</label><br />
-                    <input type="email" placeholder="Enter your Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <div className="auth-field">
+                    <label htmlFor="register-email">Email address</label>
+                    <input
+                        id="register-email"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        autoComplete="email"
+                        required
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
                 </div>
-                <div class="password">
-                    <label for="name">Password</label><br />
-                    <input type={visible ? `password` : 'text'} placeholder="Enter your Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                    <img src={visible ? close_eye : open_eye} alt="close-eye" class="close-eye" onClick={()=>changeVidible(visible,setVisible)} />
-                </div>
-                {
-                    errMsg &&
-                    <div class="messages">
-                        <p>{errMsg}</p>
+                <div className="auth-field">
+                    <label htmlFor="register-password">Password</label>
+                    <div className="auth-password-field">
+                        <input
+                            id="register-password"
+                            name="password"
+                            type={visible ? 'password' : 'text'}
+                            placeholder="Create a password"
+                            value={password}
+                            autoComplete="new-password"
+                            required
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                        <button
+                            className="auth-password-toggle"
+                            type="button"
+                            aria-label={visible ? 'Show password' : 'Hide password'}
+                            onClick={() => changeVidible(visible, setVisible)}
+                        >
+                            <img src={visible ? close_eye : open_eye} alt="" />
+                        </button>
                     </div>
-                }
-                <div class="btn">
-                    <input type="submit" value="Sign in" />
                 </div>
+                {errMsg && <p className="auth-message" role="alert">{errMsg}</p>}
+                <button className="auth-submit" type="submit">Create account</button>
             </form>
         </div>
-    )
+    );
 }
 
 export default RegisterBody;

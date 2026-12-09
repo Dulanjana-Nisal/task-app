@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 
 function LoginFooter() {
     return (
-        <div class="form-footer">
-            <p>Dont have an account <Link to="/register">Register</Link></p>
-        </div>
-    )
+        <footer className="form-footer">
+            <p>New to TaskFlow? <Link to="/register">Create an account</Link></p>
+        </footer>
+    );
 }
 
 export default LoginFooter;
