@@ -1,7 +1,6 @@
 const Users = require('../models/userModels.ts');
+const { BadrequestErrorHaddler, NotfoundErrorHaddler } = require('../errors/index.ts');
 const asyncErrorHaddler = require('../utils/asyncHaddler.ts');
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHadder.ts');
-const NotfoundErrorHaddler = require('../errors/NotfoundErrorHaddler.ts');
 const statusCodes = require('http-status-codes');
 import { Request, Response } from "express";
 
