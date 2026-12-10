@@ -15,6 +15,6 @@
     "sourceMap": true,
     "noEmitOnError": true
   },
-  "include": ["**/*.ts", "**/*.js", "middleware/authenticationMiddlewaare.jts"],
+  "include": ["**/*.ts", "**/*.js", "middleware/authenticationMiddlewaare.jts", "controllers/tasksController.ts"],
   "exclude": ["node_modules", "dist"]
 }

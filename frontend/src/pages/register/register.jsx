@@ -1,6 +1,6 @@
 import '../auth.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import RegisterHeader from './registerHeader';
 import RegisterFooter from './registerFooter';
 import RegisterBody from './registerBody';
@@ -23,10 +23,10 @@ function Register() {
         <main className="auth-page">
             <div className="auth-shell">
                 <aside className="auth-intro">
-                    <a className="auth-brand" href="/">
+                    <Link className="auth-brand" to="/">
                         <span className="auth-brand-mark" aria-hidden="true">✓</span>
                         TaskFlow
-                    </a>
+                    </Link>
                     <h1>Your week, <span>with room to breathe.</span></h1>
                     <p className="auth-intro-copy">
                         Bring your to-dos and projects into one clear workspace, then focus on what matters next.

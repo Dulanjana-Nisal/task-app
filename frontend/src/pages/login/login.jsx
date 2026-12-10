@@ -1,6 +1,6 @@
 import '../auth.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import LoginHeader from './loginHeader';
 import LoginBody from './loginBody';
 import LoginFooter from './loginFooter';
@@ -22,10 +22,10 @@ function Login() {
         <main className="auth-page">
             <div className="auth-shell">
                 <aside className="auth-intro">
-                    <a className="auth-brand" href="/">
+                    <Link className="auth-brand" to="/">
                         <span className="auth-brand-mark" aria-hidden="true">✓</span>
                         TaskFlow
-                    </a>
+                    </Link>
                     <h1>Make room for your <span>best work.</span></h1>
                     <p className="auth-intro-copy">
                         A calmer place for your tasks, projects, and plans. Pick up right where you left off.
