@@ -345,10 +345,9 @@ export default function HomePage({ accent, tilt = 16 }) {
           </div>
 
           <div className="hp-feature-grid">
-            {FEATURES.map(({ id, icon: FeatureIcon, title, text }) => (
+            {FEATURES.map(({ id, title, text }) => (
               <article key={id} id={id} className="hp-feature hp-reveal">
                 <div className="hp-feature-tile">
-                  <FeatureIcon size={28} stroke="#FFFFFF" />
                 </div>
                 <h3 className="hp-feature-title">{title}</h3>
                 <p className="hp-feature-text">{text}</p>

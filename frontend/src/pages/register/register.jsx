@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import RegisterHeader from './registerHeader';
 import RegisterFooter from './registerFooter';
 import RegisterBody from './registerBody';
-import { userApiRegister } from '../../api/userApi';
+import { userApiRegister } from '../../api/userApi.ts';
 
 function Register() {
     const [visible, setVisible] = useState(true);

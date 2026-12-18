@@ -1,5 +1,5 @@
 import axios from 'axios';
-import api from './api';
+import api from './api.ts';
 
 //user login api
 export const userApiLogin = async (email: string, password: string, setErrMsg: (value: unknown) => void, navigate: (path: string) => void) => {

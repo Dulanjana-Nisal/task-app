@@ -3,7 +3,7 @@ import userSvg from '../../assets/svgs/user.svg';
 import plusSvg from '../../assets/svgs/plus.svg';
 import editSvg from '../../assets/edit.png';
 import deleteSvg from '../../assets/delete.png';
-import api from '../../api/api';
+import api from '../../api/api.ts';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
