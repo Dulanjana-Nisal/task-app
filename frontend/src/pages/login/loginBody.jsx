@@ -1,6 +1,6 @@
 import close_eye from '../../assets/svgs/close-eye.svg';
 import open_eye from '../../assets/svgs/open-eye.svg';
-import changeVidible from '../../utils/buttons';
+import changeVidible from '../../utils/buttons.ts';
 
 function LoginBody({ userLogin, email, setEmail, visible, setPassword, password, errMsg, setVisible }) {
     return (
