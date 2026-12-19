@@ -2,7 +2,7 @@ import axios from 'axios';
 import api from './api.ts';
 
 //user login api
-export const userApiLogin = async (email: string, password: string, setErrMsg: (value: unknown) => void, navigate: (path: string) => void) => {
+export const userApiLogin = async (email: string | null, password: string | null, setErrMsg: (value: string | null) => void, navigate: (path: string) => void) => {
     try {
         const user = await api.post("http://localhost:5001/api/v1/user/login", { email, password })
         console.log(user)

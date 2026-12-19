@@ -1,19 +1,20 @@
+import type { JSX } from 'react';
 import '../auth.css';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import LoginHeader from './loginHeader';
-import LoginBody from './loginBody';
-import LoginFooter from './loginFooter';
+import LoginHeader from './loginHeader.jsx';
+import LoginBody from './loginBody.jsx';
+import LoginFooter from './loginFooter.jsx';
 import { userApiLogin } from '../../api/userApi.ts';
 
-function Login() {
-    const [visible, setVisible] = useState(true);
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [errMsg, setErrMsg] = useState(null);
+function Login(): JSX.Element {
+    const [visible, setVisible] = useState<boolean>(true);
+    const [email, setEmail] = useState<string | null>('');
+    const [password, setPassword] = useState<string | null>('');
+    const [errMsg, setErrMsg] = useState<string | null>(null);
     const navigate = useNavigate();
 
-    const userLogin = async (e) => {
+    const userLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         userApiLogin(email, password, setErrMsg, navigate);
     };
