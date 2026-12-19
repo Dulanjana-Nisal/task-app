@@ -9,8 +9,8 @@ import { userApiLogin } from '../../api/userApi.ts';
 
 function Login(): JSX.Element {
     const [visible, setVisible] = useState<boolean>(true);
-    const [email, setEmail] = useState<string | null>('');
-    const [password, setPassword] = useState<string | null>('');
+    const [email, setEmail] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
     const [errMsg, setErrMsg] = useState<string | null>(null);
     const navigate = useNavigate();
 

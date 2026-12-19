@@ -1,4 +1,4 @@
-function changeVidible(visible: boolean, setVisible: (value: boolean) => boolean): void {
+function changeVidible(visible: boolean, setVisible: (value: boolean) => void): void {
     visible ? setVisible(false) : setVisible(true)
 }
 
