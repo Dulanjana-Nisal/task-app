@@ -1,39 +1,57 @@
-import { useState } from 'react';
+import React, { JSX, useState, type CSSProperties } from 'react';
 import './homePage.css';
 
 /* ------------------------------------------------------------------
    Data
 ------------------------------------------------------------------ */
-
-const TASKS = [
+type TasksTypes = {
+  id: number;
+  title: string;
+  tag: string;
+  tone: string;
+  due: string;
+  done: boolean;
+}
+const TASKS: TasksTypes[] = [
   { id: 1, title: 'Design onboarding flow', tag: 'Design', tone: 'blue', due: 'Completed', done: true },
   { id: 2, title: 'Review pull requests', tag: 'Dev', tone: 'slate', due: 'Completed', done: true },
   { id: 3, title: 'Prepare sprint demo', tag: 'Team', tone: 'sky', due: 'Today, 4:00 PM', done: false },
   { id: 4, title: 'Write release notes', tag: 'Docs', tone: 'amber', due: 'Tomorrow', done: false },
 ];
 
-const AVATARS = ['AK', 'SM', 'RT'];
+const AVATARS: string[] = ['AK', 'SM', 'RT'];
 
-const NAV_LINKS = [
+type LinksTypes = {
+  href: string;
+  label: string
+}
+const NAV_LINKS: LinksTypes[] = [
   { href: '#features', label: 'Features' },
   { href: '#boards', label: 'Boards' },
   { href: '#teams', label: 'Teams' },
 ];
 
-const FOOTER_LINKS = [
+const FOOTER_LINKS: LinksTypes[] = [
   { href: '#privacy', label: 'Privacy' },
   { href: '#terms', label: 'Terms' },
   { href: '#contact', label: 'Contact' },
 ];
 
-const RING_RADIUS = 34;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const RING_RADIUS: number = 34;
+const RING_CIRCUMFERENCE: number = 2 * Math.PI * RING_RADIUS;
 
 /* ------------------------------------------------------------------
    Icons (inline SVG, stroke only)
 ------------------------------------------------------------------ */
 
-function Icon({ size = 20, stroke = 'currentColor', strokeWidth = 2, className, children }) {
+type IconTypes = {
+  size?: number;
+  stroke?: string;
+  strokeWidth?: number;
+  className?: string;
+  children?: JSX.Element[] | JSX.Element;
+}
+function Icon({ size = 20, stroke = 'currentColor', strokeWidth = 2, className, children }: IconTypes) {
   return (
     <svg
       className={className}
@@ -52,7 +70,7 @@ function Icon({ size = 20, stroke = 'currentColor', strokeWidth = 2, className, 
   );
 }
 
-const CubeIcon = (props) => (
+const CubeIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
     <path d="M4 7.5l8 4.5 8-4.5" />
@@ -60,34 +78,34 @@ const CubeIcon = (props) => (
   </Icon>
 );
 
-const CheckIcon = (props) => (
+const CheckIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <path d="M20 6L9 17l-5-5" />
   </Icon>
 );
 
-const ArrowIcon = (props) => (
+const ArrowIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <path d="M5 12h14" />
     <path d="M13 6l6 6-6 6" />
   </Icon>
 );
 
-const SearchIcon = (props) => (
+const SearchIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <circle cx="11" cy="11" r="7" />
     <path d="M20 20l-3.5-3.5" />
   </Icon>
 );
 
-const BellIcon = (props) => (
+const BellIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
     <path d="M13.7 21a2 2 0 01-3.4 0" />
   </Icon>
 );
 
-const BoardsIcon = (props) => (
+const BoardsIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <rect x="3" y="4" width="5" height="16" rx="1.5" />
     <rect x="10" y="4" width="5" height="10" rx="1.5" />
@@ -95,7 +113,7 @@ const BoardsIcon = (props) => (
   </Icon>
 );
 
-const CalendarIcon = (props) => (
+const CalendarIcon = (props: IconTypes): JSX.Element => (
   <Icon {...props}>
     <rect x="3" y="5" width="18" height="16" rx="3" />
     <path d="M8 3v4" />
@@ -105,7 +123,7 @@ const CalendarIcon = (props) => (
   </Icon>
 );
 
-const TeamIcon = (props) => (
+const TeamIcon = (props: IconTypes) => (
   <Icon {...props}>
     <circle cx="9" cy="8" r="3.5" />
     <path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6" />
@@ -114,7 +132,13 @@ const TeamIcon = (props) => (
   </Icon>
 );
 
-const FEATURES = [
+type FeaturesTypes = {
+  id: string;
+  icon: JSX.Element | unknown;
+  title: string;
+  text: string;
+}
+const FEATURES: FeaturesTypes[] = [
   {
     id: 'boards',
     icon: BoardsIcon,
@@ -140,14 +164,20 @@ const FEATURES = [
 ------------------------------------------------------------------ */
 
 /**
- * @param {string}  [accent]  Main blue, any CSS colour. Falls back to the value in homePage.css.
+ * @param {string}  [accent]  Main blue, any CSS color. Falls back to the value in homePage.css.
  * @param {number}  [tilt=16] Resting tilt of the 3D scene, in degrees (0-30 looks best).
  */
-export default function HomePage({ accent, tilt = 16 }) {
-  // Pointer position over the 3D scene, normalized to -1..1 on each axis.
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
-  const handleMove = (event) => {
+type HomePageProps = {
+  accent?: string;
+  tilt?: number;
+}
+
+export default function HomePage({ accent, tilt = 16 }: HomePageProps) {
+  // Pointer position over the 3D scene, normalized to -1..1 on each axis.
+  const [pointer, setPointer] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+
+  const handleMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     setPointer({
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -166,7 +196,8 @@ export default function HomePage({ accent, tilt = 16 }) {
     `rotateZ(${(tilt * 0.1).toFixed(1)}deg)`;
 
   // Only override the CSS variable when an accent prop is passed.
-  const rootStyle = accent ? { '--hp-accent': accent } : undefined;
+  const rootStyle: (CSSProperties & { '--hp-accent'?: string }) | undefined =
+    accent ? { '--hp-accent': accent } : undefined;
 
   return (
     <div className="hp" style={rootStyle}>
@@ -183,7 +214,7 @@ export default function HomePage({ accent, tilt = 16 }) {
           </a>
 
           <nav className="hp-nav-links" aria-label="Main">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link: LinksTypes): JSX.Element => (
               <a key={link.href} className="hp-nav-link" href={link.href}>
                 {link.label}
               </a>
@@ -261,7 +292,7 @@ export default function HomePage({ accent, tilt = 16 }) {
                   </div>
 
                   <div className="hp-tasks">
-                    {TASKS.map((task, index) => (
+                    {TASKS.map((task: TasksTypes, index: number): JSX.Element => (
                       <div key={task.id} className="hp-task" style={{ animationDelay: `${(0.9 + index * 0.14).toFixed(2)}s` }}>
                         {task.done ? (
                           <div
@@ -324,7 +355,7 @@ export default function HomePage({ accent, tilt = 16 }) {
                 {/* Floating: team */}
                 <div className="hp-float-card hp-team hp-float-a">
                   <div className="hp-avatars">
-                    {AVATARS.map((initials, index) => (
+                    {AVATARS.map((initials: string, index: number): JSX.Element => (
                       <span key={initials} className={`hp-avatar hp-avatar--${index + 1}`}>
                         {initials}
                       </span>
@@ -345,7 +376,7 @@ export default function HomePage({ accent, tilt = 16 }) {
           </div>
 
           <div className="hp-feature-grid">
-            {FEATURES.map(({ id, title, text }) => (
+            {FEATURES.map(({ id, title, text }: Omit<FeaturesTypes, 'icon'>): JSX.Element => (
               <article key={id} id={id} className="hp-feature hp-reveal">
                 <div className="hp-feature-tile">
                 </div>
@@ -384,7 +415,7 @@ export default function HomePage({ accent, tilt = 16 }) {
         <footer id="login" className="hp-footer">
           <span>© 2026 TaskFlow</span>
           <div className="hp-footer-links">
-            {FOOTER_LINKS.map((link) => (
+            {FOOTER_LINKS.map((link: LinksTypes): JSX.Element => (
               <a key={link.href} className="hp-footer-link" href={link.href}>
                 {link.label}
               </a>
