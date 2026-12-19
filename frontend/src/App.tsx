@@ -1,8 +1,8 @@
-import Login from './pages/login/login'
-import Register from './pages/register/register'
-import Dashboard from './pages/dashboard/dashboard'
+import Login from './pages/login/login.tsx'
+import Register from './pages/register/register.tsx'
+import Dashboard from './pages/dashboard/dashboard.tsx'
 import {BrowserRouter, Route, Routes } from 'react-router-dom'
-import HomePage from './pages/home/homePage.jsx'
+import HomePage from './pages/home/homePage.tsx'
 
 function App() {
   return (

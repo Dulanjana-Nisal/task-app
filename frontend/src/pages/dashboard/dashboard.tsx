@@ -4,26 +4,39 @@ import plusSvg from '../../assets/svgs/plus.svg';
 import editSvg from '../../assets/edit.png';
 import deleteSvg from '../../assets/delete.png';
 import api from '../../api/api.ts';
-import { useEffect, useState } from 'react';
+import React, { JSX, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
-function Dashboard() {
-    const [userData, setUserData] = useState({});
-    const [taskData, setTaskData] = useState([]);
-    const [profileOpen, setProfileOpen] = useState(false);
-    const [modal, setModal] = useState(null);
-    const [taskTitle, setTaskTitle] = useState('');
-    const [taskDescription, setTaskDescription] = useState('');
-    const [taskDone, setTaskDone] = useState(false);
-    const [taskId, setTaskId] = useState('');
-    const [errMsg, setErrMsg] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [saving, setSaving] = useState(false);
-    const [refreshKey, setRefreshKey] = useState(0);
+// name: user.name, email: user.email
+type UserDataTypes = {
+    name: string | null;
+    email: string | null;
+}
+type TaskTypes = {
+    _id: string;
+    title: string;
+    description: string;
+    isDone: boolean;
+    updatedAt?: Date;
+}
+function Dashboard(): JSX.Element {
+    const [userData, setUserData] = useState<UserDataTypes>({ name: null, email: null });
+    const [taskData, setTaskData] = useState<TaskTypes[] | []>([]);
+    const [profileOpen, setProfileOpen] = useState<boolean>(false);
+    const [modal, setModal] = useState<string | null>(null);
+    const [taskTitle, setTaskTitle] = useState<string>('');
+    const [taskDescription, setTaskDescription] = useState<string>('');
+    const [taskDone, setTaskDone] = useState<boolean>(false);
+    const [taskId, setTaskId] = useState<string>('');
+    const [errMsg, setErrMsg] = useState<string | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [saving, setSaving] = useState<boolean>(false);
+    const [refreshKey, setRefreshKey] = useState<number>(0);
     const navigate = useNavigate();
 
     useEffect(() => {
-        async function fetchTasks() {
+        async function fetchTasks(): Promise<void> {
             try {
                 const response = await api.get('/tasks');
                 setUserData(response.data.user || {});
@@ -38,7 +51,7 @@ function Dashboard() {
         fetchTasks();
     }, [navigate, refreshKey]);
 
-    function openAddTask() {
+    function openAddTask(): void {
         setTaskTitle('');
         setTaskDescription('');
         setTaskDone(false);
@@ -46,7 +59,7 @@ function Dashboard() {
         setModal('add');
     }
 
-    function openEditTask(task) {
+    function openEditTask(task: TaskTypes): void {
         setTaskId(task._id);
         setTaskTitle(task.title);
         setTaskDescription(task.description);
@@ -55,57 +68,66 @@ function Dashboard() {
         setModal('edit');
     }
 
-    function closeModal() {
+    function closeModal(): void {
         if (!saving) {
             setModal(null);
             setErrMsg(null);
         }
     }
 
-    function userLogout() {
+    function userLogout(): void {
         localStorage.removeItem('token');
         navigate('/login');
     }
 
-    async function submitTask(event) {
+    type PatchPayload = Omit<TaskTypes, "_id">
+    type PostPayload = Omit<TaskTypes, "_id" | "isDone">
+
+    async function submitTask(event: React.SubmitEvent<HTMLFormElement>): Promise<void> {
         event.preventDefault();
         setSaving(true);
         setErrMsg(null);
 
         try {
             if (modal === 'edit') {
-                await api.patch(`/tasks/${taskId}`, {
+                await api.patch<PatchPayload>(`/tasks/${taskId}`, {
                     title: taskTitle,
                     description: taskDescription,
                     isDone: taskDone,
                 });
             } else {
-                await api.post('/tasks', {
+                await api.post<PostPayload>('/tasks', {
                     title: taskTitle,
                     description: taskDescription,
                 });
             }
             setModal(null);
             setRefreshKey((key) => key + 1);
-        } catch (error) {
-            setErrMsg(error.response?.data?.message || 'We could not save this task. Please try again.');
+        } catch (error: unknown) {
+            if (error instanceof axios.AxiosError) {
+                setErrMsg(error.response?.data?.message || 'We could not save this task. Please try again.');
+            } else {
+                console.error("Unknown Error", error);
+            }
         } finally {
             setSaving(false);
         }
     }
 
-    async function deleteTask(id) {
+    async function deleteTask(id: string) {
         try {
             await api.delete(`/tasks/${id}`);
-            setRefreshKey((key) => key + 1);
-        } catch (error) {
-            setErrMsg(error.response?.data?.message || 'We could not delete this task. Please try again.');
+            setRefreshKey((key: number): number => key + 1);
+        } catch (error: unknown) {
+            if (error instanceof axios.AxiosError) {
+                setErrMsg(error.response?.data?.message || 'We could not delete this task. Please try again.');
+            }
         }
     }
 
-    const completedCount = taskData.filter((task) => task.isDone).length;
-    const pendingCount = taskData.length - completedCount;
-    const progress = taskData.length ? Math.round((completedCount / taskData.length) * 100) : 0;
+    const completedCount: number = taskData.filter((task: TaskTypes) => task.isDone).length;
+    const pendingCount: number = taskData.length - completedCount;
+    const progress: number = taskData.length ? Math.round((completedCount / taskData.length) * 100) : 0;
 
     return (
         <main className="dashboard-page">
@@ -121,7 +143,7 @@ function Dashboard() {
                         type="button"
                         aria-expanded={profileOpen}
                         aria-label="Open account menu"
-                        onClick={() => setProfileOpen((open) => !open)}
+                        onClick={() => setProfileOpen((open: boolean): boolean => !open)}
                     >
                         <img src={userSvg} alt="" />
                         <span>{userData.name || 'My account'}</span>
@@ -245,8 +267,8 @@ function Dashboard() {
                                     placeholder="e.g. Plan the project kickoff"
                                     value={taskTitle}
                                     onChange={(event) => setTaskTitle(event.target.value)}
-                                    minLength="3"
-                                    maxLength="20"
+                                    minLength={3}
+                                    maxLength={20}
                                     required
                                 />
                             </div>
@@ -257,9 +279,9 @@ function Dashboard() {
                                     placeholder="Add a few details to help you get started"
                                     value={taskDescription}
                                     onChange={(event) => setTaskDescription(event.target.value)}
-                                    minLength="3"
-                                    maxLength="100"
-                                    rows="3"
+                                    minLength={3}
+                                    maxLength={100}
+                                    rows={3}
                                     required
                                 />
                             </div>
