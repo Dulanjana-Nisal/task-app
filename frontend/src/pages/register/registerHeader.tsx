@@ -1,4 +1,6 @@
-function RegisterHeader() {
+import type { JSX } from "react";
+
+function RegisterHeader(): JSX.Element {
     return (
         <header className="form-header">
             <h2 id="register-title">Create your account</h2>

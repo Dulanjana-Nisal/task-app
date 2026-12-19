@@ -1,20 +1,21 @@
 import '../auth.css';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import RegisterHeader from './registerHeader';
-import RegisterFooter from './registerFooter';
-import RegisterBody from './registerBody';
+import RegisterHeader from './registerHeader.tsx';
+import RegisterFooter from './registerFooter.jsx';
+import RegisterBody from './registerBody.jsx';
 import { userApiRegister } from '../../api/userApi.ts';
+import type { JSX } from 'react';
 
-function Register() {
-    const [visible, setVisible] = useState(true);
-    const [email, setEmail] = useState('');
-    const [name, setName] = useState('');
-    const [password, setPassword] = useState('');
-    const [errMsg, setErrMsg] = useState(null);
+function Register(): JSX.Element {
+    const [visible, setVisible] = useState<boolean>(true);
+    const [email, setEmail] = useState<string>('');
+    const [name, setName] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [errMsg, setErrMsg] = useState<string | null>(null);
     const navigate = useNavigate();
 
-    const userRegister = async (e) => {
+    const userRegister = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         userApiRegister(name, email, password, setErrMsg, navigate);
     };

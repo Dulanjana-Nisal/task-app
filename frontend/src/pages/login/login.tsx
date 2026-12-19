@@ -3,8 +3,8 @@ import '../auth.css';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import LoginHeader from './loginHeader.tsx';
-import LoginBody from './loginBody.jsx';
-import LoginFooter from './loginFooter.jsx';
+import LoginBody from './loginBody.tsx';
+import LoginFooter from './loginFooter.tsx';
 import { userApiLogin } from '../../api/userApi.ts';
 
 function Login(): JSX.Element {
