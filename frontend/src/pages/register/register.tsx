@@ -2,8 +2,8 @@ import '../auth.css';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import RegisterHeader from './registerHeader.tsx';
-import RegisterFooter from './registerFooter.jsx';
-import RegisterBody from './registerBody.jsx';
+import RegisterFooter from './registerFooter.tsx';
+import RegisterBody from './registerBody.tsx';
 import { userApiRegister } from '../../api/userApi.ts';
 import type { JSX } from 'react';
 
