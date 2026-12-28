@@ -6,6 +6,7 @@
   "scripts": {
     "start": "tsx src/app.ts",
     "dev": "tsx watch src/app.ts",
+    "db": "node --env-file=.env db/init.ts",
     "test": "echo \"Backend Tests passed\" && exit 0"
   },
   "keywords": [],
@@ -15,6 +16,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "nodemon": "^3.1.14",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
@@ -29,6 +31,7 @@
     "http-status-codes": "^2.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.3.3",
+    "pg": "^8.23.1",
     "xss-clean": "^0.1.4"
   }
 }

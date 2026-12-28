@@ -1,5 +1,5 @@
 require('dotenv').config();
-const dbConnection = require('../db/server.ts');
+const dbConnection =  require("../db/dbConnection.ts");
 const errorHaddlerMiddleware = require('../middleware/errorHaddlerMiddlewre.ts');
 const notfoundMiddleware = require('../middleware/notfoundMiddleware.ts');
 const userRouters = require('../routers/usersRouter.ts')
@@ -30,7 +30,7 @@ app.use(notfoundMiddleware)
 const PORT = process.env.PORT || 5001;
 const connection = async () => {
     try {
-        await dbConnection(process.env.mongo_URI)
+        await dbConnection()
         app.listen(PORT, () => { console.log(`Server running from port ${PORT}`) });
     }
     catch (error) {

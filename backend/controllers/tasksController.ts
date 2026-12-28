@@ -1,14 +1,15 @@
-const {BadrequestErrorHaddler, NotfoundErrorHaddler, AuthenticationErrorHaddler } = require("../errors/index.ts");
-const Tasks = require('../models/taskModels.ts');
+const { BadrequestErrorHaddler, NotfoundErrorHaddler, AuthenticationErrorHaddler } = require("../errors/index.ts");
 const asyncErrorHaddler = require('../utils/asyncHaddler.ts');
 const statusCodes = require('http-status-codes');
 import type { Request, Response } from "express";
+const pool = require('../db/index.ts');
 
-type TaskBody = { title?: String; description?: String; }
+type NoParams = Record<string, never>
 type ParamsType = { id: String; }
+type TaskBody = { title: String; description: String; createdBy: number | string }
 
-//get all tasks
-export const getAllTasks = asyncErrorHaddler(async (req: Request, res: Response) => {
+// get all tasks
+export const getAllTasks = asyncErrorHaddler(async (req: Request<NoParams, unknown, unknown, unknown>, res: Response) => {
 
     const user = req.user
     if (!user) {
@@ -16,17 +17,19 @@ export const getAllTasks = asyncErrorHaddler(async (req: Request, res: Response)
     }
 
     //select user
-    const allTasks = await Tasks.find({ createdBy: user.id }).sort({ createdAt: -1 })
-    res.status(statusCodes.OK).send(
+    const { rows } = await pool.query("SELECT * FROM tasks WHERE create_by=$1 ORDER BY created_at", [user.id])
+
+    return res.status(statusCodes.OK).send(
         {
             success: true,
             user: { name: user.name, email: user.email },
-            data: allTasks, length: allTasks.length
-        })
+            data: rows, length: rows.length
+        }
+    )
 })
 
 //create tasks
-export const createTasks = asyncErrorHaddler(async (req: Request<{}, TaskBody>, res: Response) => {
+export const createTasks = asyncErrorHaddler(async (req: Request<NoParams, unknown, TaskBody>, res: Response) => {
 
     const { title, description } = req.body;
 
@@ -34,52 +37,80 @@ export const createTasks = asyncErrorHaddler(async (req: Request<{}, TaskBody>, 
         return res.status(statusCodes.NOT_FOUND).send({ success: false, message: "Unauthorized user!" })
     }
 
-    req.body.createdBy = req.user.id;
+    const createdBy = req.user.id;
+
+    if (!createdBy) {
+        throw NotfoundErrorHaddler("Please login or register!")
+    }
+
     if (!title) { throw new BadrequestErrorHaddler('Please Provide a Title for task') }
     if (!description) { throw new BadrequestErrorHaddler('Please Provide a description for task') }
 
-    const createJob = await Tasks.create(req.body);
+    const { rows } = await pool.query("INSERT INTO tasks(title,description,create_by) VALUES($1,$2,$3) RETURNING *;", [title, description, createdBy]);
 
-    res.status(statusCodes.CREATED).json({ success: true, data: createJob })
+    return res.status(statusCodes.CREATED).json({ success: true, data: rows });
 })
 
 //get single tasks
-export const getSingleTasks = asyncErrorHaddler(async (req: Request<ParamsType>, res: Response) => {
-    const { id } = req.params
+export const getSingleTasks = asyncErrorHaddler(async (req: Request<ParamsType, unknown, unknown, unknown>, res: Response) => {
+    const { id } = req.params;
+
+    const createdBy = req.user?.id;
+
+    if (!createdBy) {
+        throw NotfoundErrorHaddler("Please login or register!")
+    }
 
     // find task
-    const singleTask = await Tasks.findOne({ _id: id });
+    const { rows } = await pool.query("SELECT * FROM tasks WHERE _id=$1 AND create_by=$2;", [id, createdBy]);
 
-    if (!singleTask) { throw new NotfoundErrorHaddler('Task is not found') }
+    if (!rows) { throw new NotfoundErrorHaddler('Task is not found') }
 
-    res.status(statusCodes.OK).json({ success: true, data: singleTask })
+    return res.status(statusCodes.OK).json({ success: true, data: rows });
 })
 
 //update tasks
-export const updateTasks = asyncErrorHaddler(async (req: Request<ParamsType>, res: Response) => {
-    const { id } = req.params
-    const { title, description } = req.body;
+type UpdateTasksType = Omit<TaskBody, 'createdBy'> & { is_done: boolean | undefined }
+export const updateTasks = asyncErrorHaddler(async (req: Request<ParamsType, unknown, UpdateTasksType>, res: Response) => {
+    const { id } = req.params;
+    const { title, description, is_done } = req.body;
 
     if (!title || !description) {
         throw new BadrequestErrorHaddler('Please Provide values!')
     }
-    const update = await Tasks.findOneAndUpdate({ _id: id }, req.body, { new: true, })
-    if (!update) {
+
+    const createdBy: string | number | undefined = req.user?.id;
+
+    if (!createdBy) {
+        throw NotfoundErrorHaddler("Please login or register!")
+    }
+
+    const { rows } = await pool.query("UPDATE tasks SET title=$1, description=$2, is_done=$3 WHERE _id=$4 AND create_by=$5 RETURNING *;", [title, description, is_done, id, createdBy]);
+
+    if (!rows) {
         throw new BadrequestErrorHaddler('Update Error!')
     }
-    res.status(statusCodes.OK).send({ success: true, data: update })
+    return res.status(statusCodes.OK).send({ success: true, data: rows[0] })
 })
 
 //delete tasks
-export const deleteTasks = asyncErrorHaddler(async (req: Request<ParamsType>, res: Response) => {
+export const deleteTasks = asyncErrorHaddler(async (req: Request<ParamsType, unknown, unknown, unknown>, res: Response) => {
     const { id } = req.params
 
+    const createdBy = req.user?.id;
+
+    if (!createdBy) {
+        throw NotfoundErrorHaddler("Please login or register!")
+    }
+
     // find task
-    const deleteTask = await Tasks.findOneAndDelete({ _id: id })
-    if (!deleteTask) {
+    const { rows } = await pool.query("DELETE FROM tasks WHERE _id=$1 AND create_by=$2 RETURNING title;", [id, createdBy]);
+
+    if (!rows) {
         throw new NotfoundErrorHaddler('Task is not found')
     }
-    res.status(statusCodes.OK).json({ success: true, message: `${deleteTask.title} Task is Deleted` })
+
+    return res.status(statusCodes.OK).json({ success: true, message: `${rows[0].title} Task is Deleted` })
 })
 
 

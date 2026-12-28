@@ -17,7 +17,7 @@ type TaskTypes = {
     _id: string;
     title: string;
     description: string;
-    isDone: boolean;
+    is_done: boolean;
     updatedAt?: Date;
 }
 function Dashboard(): JSX.Element {
@@ -63,7 +63,7 @@ function Dashboard(): JSX.Element {
         setTaskId(task._id);
         setTaskTitle(task.title);
         setTaskDescription(task.description);
-        setTaskDone(task.isDone);
+        setTaskDone(task.is_done);
         setErrMsg(null);
         setModal('edit');
     }
@@ -93,7 +93,7 @@ function Dashboard(): JSX.Element {
                 await api.patch<PatchPayload>(`/tasks/${taskId}`, {
                     title: taskTitle,
                     description: taskDescription,
-                    isDone: taskDone,
+                    is_done: taskDone,
                 });
             } else {
                 await api.post<PostPayload>('/tasks', {
@@ -125,7 +125,7 @@ function Dashboard(): JSX.Element {
         }
     }
 
-    const completedCount: number = taskData.filter((task: TaskTypes) => task.isDone).length;
+    const completedCount: number = taskData.filter((task: TaskTypes) => task.is_done).length;
     const pendingCount: number = taskData.length - completedCount;
     const progress: number = taskData.length ? Math.round((completedCount / taskData.length) * 100) : 0;
 
@@ -220,11 +220,11 @@ function Dashboard(): JSX.Element {
                     ) : (
                         <div className="dashboard-task-grid">
                             {taskData.map((task) => (
-                                <article className={`task-card${task.isDone ? ' task-card--done' : ''}`} key={task._id}>
+                                <article className={`task-card${task.is_done ? ' task-card--done' : ''}`} key={task._id}>
                                     <div className="task-card-topline">
-                                        <span className={`task-status${task.isDone ? ' task-status--done' : ''}`}>
-                                            <span aria-hidden="true">{task.isDone ? '✓' : '•'}</span>
-                                            {task.isDone ? 'Completed' : 'In progress'}
+                                        <span className={`task-status${task.is_done ? ' task-status--done' : ''}`}>
+                                            <span aria-hidden="true">{task.is_done ? '✓' : '•'}</span>
+                                            {task.is_done ? 'Completed' : 'In progress'}
                                         </span>
                                         <span className="task-card-date">
                                             {task.updatedAt ? new Date(task.updatedAt).toLocaleDateString() : ''}
