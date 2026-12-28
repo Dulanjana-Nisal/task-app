@@ -70,10 +70,10 @@ export const getSingleTasks = asyncErrorHaddler(async (req: Request<ParamsType, 
 })
 
 //update tasks
-type UpdateTasksType = Omit<TaskBody, 'createdBy'> 
+type UpdateTasksType = Omit<TaskBody, 'createdBy'> & { is_done: boolean | undefined }
 export const updateTasks = asyncErrorHaddler(async (req: Request<ParamsType, unknown, UpdateTasksType>, res: Response) => {
     const { id } = req.params;
-    const { title, description } = req.body;
+    const { title, description, is_done } = req.body;
 
     if (!title || !description) {
         throw new BadrequestErrorHaddler('Please Provide values!')
@@ -85,7 +85,7 @@ export const updateTasks = asyncErrorHaddler(async (req: Request<ParamsType, unk
         throw NotfoundErrorHaddler("Please login or register!")
     }
 
-    const { rows } = await pool.query("UPDATE tasks SET title=$1, description=$2 WHERE _id=$3 AND create_by=$4 RETURNING *;", [title, description, id, createdBy]);
+    const { rows } = await pool.query("UPDATE tasks SET title=$1, description=$2, is_done=$3 WHERE _id=$4 AND create_by=$5 RETURNING *;", [title, description, is_done, id, createdBy]);
 
     if (!rows) {
         throw new BadrequestErrorHaddler('Update Error!')
