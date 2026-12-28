@@ -1,5 +1,5 @@
 require('dotenv').config();
-import dbConnection from "../db/dbConnection";
+const dbConnection =  require("../db/dbConnection.ts");
 const errorHaddlerMiddleware = require('../middleware/errorHaddlerMiddlewre.ts');
 const notfoundMiddleware = require('../middleware/notfoundMiddleware.ts');
 const userRouters = require('../routers/usersRouter.ts')

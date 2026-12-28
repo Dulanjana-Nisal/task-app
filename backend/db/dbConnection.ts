@@ -1,4 +1,4 @@
-import pool from ".";
+const pool = require("./index.ts");
 
 const dbConnection = async () => {
     try{
@@ -13,4 +13,4 @@ const dbConnection = async () => {
     }
 }
 
-export default dbConnection;
+module.exports = dbConnection;
