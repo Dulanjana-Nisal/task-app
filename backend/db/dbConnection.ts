@@ -6,10 +6,8 @@ const dbConnection = async () => {
         console.log('Database connected! on: ', res.rows[0].now);
     }
     catch(err){
-        throw new Error(`Database connection failed: ${err}`);
-    }
-    finally{
         pool.end();
+        throw new Error(`Database connection failed: ${err}`);
     }
 }
 
