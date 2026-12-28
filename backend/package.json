@@ -6,6 +6,7 @@
   "scripts": {
     "start": "tsx src/app.ts",
     "dev": "tsx watch src/app.ts",
+    "db": "node --env-file=.env db/init.ts",
     "test": "echo \"Backend Tests passed\" && exit 0"
   },
   "keywords": [],

@@ -3,7 +3,10 @@ const { BadrequestErrorHaddler, NotfoundErrorHaddler } = require('../errors/inde
 const asyncErrorHaddler = require('../utils/asyncHaddler.ts');
 const statusCodes = require('http-status-codes');
 import { Request, Response } from "express";
+const pool = require("../db/index.ts");
+const bcrypt = require('bcryptjs');
 
+type NoParams = Record<string, never>
 type BodyTypes = {
     email?: String;
     name?: String;
@@ -11,14 +14,18 @@ type BodyTypes = {
 }
 
 //user register
-const userRegisterController = asyncErrorHaddler(async (req: Request<BodyTypes>, res: Response) => {
+const userRegisterController = asyncErrorHaddler(async (req: Request<NoParams, unknown, BodyTypes>, res: Response) => {
     const { email, name, password } = req.body;
 
     if (!name || !email || !password) { throw new BadrequestErrorHaddler('Please provide name, email and password!') }
 
-    const registerUser = await Users.create(req.body);
+    const hashPass = await bcrypt.hash(password, 10);
 
-    res.status(200).send({ success: true, name: registerUser.name, email: registerUser.email });
+    const { rows } = await pool.query("INSERT INTO users(name, email, password) VALUES($1, $2, $3);", [name, email, hashPass]);
+
+    // const registerUser = await Users.create(req.body);
+
+    res.status(200).send({ success: true, name: rows[0].name, email: rows[0].email });
 });
 
 //login users
